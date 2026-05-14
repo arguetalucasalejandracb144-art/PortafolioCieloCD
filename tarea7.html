@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Componentes de Arduino</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5e6d0;
+    padding:40px 20px;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    max-width:950px;
+    margin:auto;
+}
+
+/* CARD */
+.card{
+    background:#7b1fa2;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(123,31,162,0.35);
+}
+
+/* IMAGEN */
+.card-img img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    display:block;
+}
+
+/* CONTENIDO */
+.card-body{
+    padding:30px;
+}
+
+/* TITULOS */
+.card-body h1{
+    color:#ffffff;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    color:#f8bbd0;
+    font-size:15px;
+    letter-spacing:1px;
+    margin-bottom:30px;
+}
+
+/* SECCIONES */
+.seccion{
+    background:rgba(255,255,255,0.12);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.seccion h2{
+    color:#ffffff;
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.seccion p{
+    color:#f3e5f5;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* LISTAS */
+.lista{
+    margin-top:12px;
+    padding-left:20px;
+}
+
+.lista li{
+    color:#fce4ec;
+    margin-bottom:12px;
+    line-height:1.7;
+}
+
+/* BOTON */
+.btn-regresar{
+    display:inline-block;
+    margin-top:15px;
+    background:#e91e8c;
+    color:white;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+.btn-regresar:hover{
+    background:#c2185b;
+    transform:translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+
+.card-body h1{
+    font-size:28px;
+}
+
+.card-img img{
+    height:220px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="card">
+
+        <!-- IMAGEN -->
+        <div class="card-img">
+            <img src="imagenes/arduino.jpg" alt="Arduino">
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="card-body">
+
+            <h1>Componentes de Arduino</h1>
+
+            <p class="subtitulo">
+                Sensores y hardware compatible con Arduino
+            </p>
+
+            <!-- INTRODUCCIÓN -->
+            <div class="seccion">
+
+                <h2>¿Qué es Arduino?</h2>
+
+                <p>
+                    Arduino es una plataforma electrónica de código abierto 
+                    utilizada para desarrollar proyectos tecnológicos y de 
+                    automatización. Está formada por una placa programable 
+                    que permite controlar diferentes componentes electrónicos 
+                    como sensores, luces y motores.
+                </p>
+
+            </div>
+
+            <!-- COMPONENTES -->
+            <div class="seccion">
+
+                <h2>Componentes principales</h2>
+
+                <ul class="lista">
+
+                    <li>
+                        <strong>Placa Arduino:</strong>
+                        Es el componente principal donde se ejecuta la programación.
+                    </li>
+
+                    <li>
+                        <strong>Protoboard:</strong>
+                        Permite conectar componentes sin necesidad de soldar.
+                    </li>
+
+                    <li>
+                        <strong>LEDs:</strong>
+                        Se utilizan para emitir señales luminosas.
+                    </li>
+
+                    <li>
+                        <strong>Resistencias:</strong>
+                        Regulan la corriente eléctrica del circuito.
+                    </li>
+
+                    <li>
+                        <strong>Cables Jumpers:</strong>
+                        Sirven para conectar los componentes electrónicos.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- SENSORES -->
+            <div class="seccion">
+
+                <h2>Funcionamiento de los sensores</h2>
+
+                <p>
+                    Los sensores son dispositivos capaces de detectar cambios 
+                    en el entorno y enviar información a la placa Arduino. 
+                    Después, Arduino procesa los datos y realiza una acción.
+                </p>
+
+                <ul class="lista">
+
+                    <li>
+                        <strong>Sensor de temperatura:</strong>
+                        Detecta cambios de calor y frío.
+                    </li>
+
+                    <li>
+                        <strong>Sensor ultrasónico:</strong>
+                        Calcula distancias utilizando ondas de sonido.
+                    </li>
+
+                    <li>
+                        <strong>Sensor de luz:</strong>
+                        Detecta la intensidad de iluminación.
+                    </li>
+
+                    <li>
+                        <strong>Sensor de movimiento:</strong>
+                        Detecta personas u objetos en movimiento.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- IMPORTANCIA -->
+            <div class="seccion">
+
+                <h2>Importancia de Arduino</h2>
+
+                <p>
+                    Arduino es muy importante en la robótica y la electrónica 
+                    porque facilita el aprendizaje de la programación y permite 
+                    crear proyectos tecnológicos de manera sencilla y práctica.
+                </p>
+
+            </div>
+
+            <!-- BOTON -->
+            <a href="index.html" class="btn-regresar">
+                ← Regresar al Portafolio
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

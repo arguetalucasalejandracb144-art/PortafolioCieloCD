@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarea 05 – Práctica con HTML y CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+
+    /* ══════════════════════════════════
+       VARIABLES Y RESET
+    ══════════════════════════════════ */
+    :root {
+      --rosa:      #e91e8c;
+      --rosa-lt:   #fce4ec;
+      --rosa-mid:  #f48fb1;
+      --morado:    #7b1fa2;
+      --morado-dk: #4a0072;
+      --crema:     #faf6f0;
+      --crema-dk:  #f0e8dc;
+      --texto:     #1c0a2a;
+      --soft:      #6b4f7a;
+      --muted:     #a08ab0;
+      --borde:     #e8d5f0;
+      --surface:   #ffffff;
+      --code-bg:   #130920;
+      --radius:    10px;
+      --radius-lg: 16px;
+      --sans:      'DM Sans', sans-serif;
+      --mono:      'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--crema);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════════
+       BOTÓN REGRESAR
+    ══════════════════════════════════ */
+    .btn-back {
+      position: fixed;
+      top: 16px; left: 16px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: rgba(74,0,114,.9);
+      color: #fff;
+      border-radius: 50px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(74,0,114,.35);
+      transition: background .2s, transform .15s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-back svg { width:14px; height:14px; fill:#fff; }
+    .btn-back:hover { background: var(--rosa); transform: translateX(-3px); }
+
+    /* ══════════════════════════════════
+       ÍNDICE FLOTANTE
+    ══════════════════════════════════ */
+    .idx {
+      position: fixed;
+      top: 60px; right: 14px;
+      z-index: 900;
+      background: rgba(74,0,114,.93);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      width: 182px;
+      box-shadow: 0 12px 40px rgba(74,0,114,.35);
+      backdrop-filter: blur(8px);
+    }
+    .idx-head {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--rosa-mid);
+      padding-bottom: 8px; margin-bottom: 8px;
+      border-bottom: 1px solid rgba(244,143,177,.2);
+    }
+    .idx a {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 11px; color: #e1bee7;
+      text-decoration: none; padding: 3px 0;
+      transition: color .15s;
+    }
+    .idx a:hover { color: var(--rosa-mid); }
+    .idx-n {
+      width: 18px; height: 18px;
+      background: rgba(233,30,140,.3);
+      color: var(--rosa-mid);
+      font-size: 9px; font-weight: 800;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width:960px) { .idx { display:none; } }
+
+    /* ══════════════════════════════════
+       PORTADA
+    ══════════════════════════════════ */
+    .portada {
+      min-height: 86vh;
+      background: linear-gradient(150deg,
+        #0d0015 0%, #2d0050 35%, #7b1fa2 70%, #e91e8c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* código flotando en fondo */
+    .portada-bg {
+      position: absolute; inset: 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: rgba(255,255,255,.04);
+      line-height: 2; padding: 24px 32px;
+      white-space: pre; overflow: hidden;
+      pointer-events: none; user-select: none;
+    }
+
+    .p-circle {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .pc1 { width:420px;height:420px; border:1px solid rgba(233,30,140,.12); top:-80px;right:-80px; }
+    .pc2 { width:260px;height:260px; background:rgba(233,30,140,.05); bottom:-60px;left:-60px; }
+
+    .portada-inner { position:relative; z-index:2; max-width:680px; }
+    .p-tag {
+      display: inline-block;
+      background: var(--rosa);
+      color: #fff;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .25em; text-transform: uppercase;
+      padding: 5px 18px; border-radius: 50px; margin-bottom: 26px;
+    }
+    .portada-inner h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 12px;
+    }
+    .portada-inner h1 em { font-style: normal; color: #f48fb1; }
+    .p-sub {
+      font-size: 13px; color: #e1bee7;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .p-divider { width:48px; height:3px; background:var(--rosa); margin:0 auto 24px; border-radius:2px; }
+    .p-desc { font-size: 14px; color: #e1bee7; line-height: 1.8; margin-bottom: 30px; }
+    .p-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 9px;
+    }
+    .p-pills span {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #f3e5f5;
+      font-size: 11px; font-weight: 500;
+      padding: 6px 16px; border-radius: 50px;
+    }
+
+    /* ══════════════════════════════════
+       CONTENIDO PRINCIPAL
+    ══════════════════════════════════ */
+    .contenido {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* ── Sección práctica ── */
+    .practica {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--borde);
+      scroll-margin-top: 28px;
+    }
+    .practica:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    /* cabecera */
+    .prac-head {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .prac-num {
+      font-size: 10px; font-weight: 700;
+      background: var(--rosa-lt); color: var(--rosa);
+      border: 1px solid var(--rosa-mid);
+      padding: 3px 12px; border-radius: 50px;
+      flex-shrink: 0; margin-top: 5px;
+    }
+    .prac-head h2 { font-size: 1.4rem; font-weight: 700; color: var(--morado-dk); line-height: 1.2; }
+    .prac-head p  { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .practica > p {
+      font-size: 14px; color: var(--soft); line-height: 1.8; margin-bottom: 14px;
+    }
+    .practica > p strong { color: var(--texto); }
+
+    /* ── notas ── */
+    .nota {
+      background: var(--rosa-lt);
+      border-left: 3px solid var(--rosa);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px; font-size: 13px; color: #880e4f;
+      margin: 14px 0; line-height: 1.6;
+    }
+    .tip {
+      background: #e8f5e9;
+      border-left: 3px solid #43a047;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px; font-size: 13px; color: #1b5e20;
+      margin: 14px 0; line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════
+       BLOQUES DE CÓDIGO
+    ══════════════════════════════════ */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 16px 0;
+      box-shadow: 0 6px 28px rgba(13,2,21,.35);
+    }
+    .code-bar {
+      background: rgba(255,255,255,.04);
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .dot { width:10px; height:10px; border-radius:50%; }
+    .dr{background:#ff5f57;} .dy{background:#ffbd2e;} .dg{background:#28c840;}
+    .fname { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); margin-left:8px; }
+
+    pre {
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 12px; line-height: 1.75;
+      color: #f0e6ff;
+      overflow-x: auto; white-space: pre;
+    }
+
+    /* colores de sintaxis */
+    .ht { color: #f48fb1; }
+    .ha { color: #80cbc4; }
+    .hv { color: #a5d6a7; }
+    .hc { color: #546e7a; font-style:italic; }
+    .tx { color: #ffe082; }
+    .cs { color: #f48fb1; }
+    .cp { color: #80deea; }
+    .cv { color: #a5d6a7; }
+    .cn { color: #ffcc80; }
+    .cm { color: #546e7a; font-style:italic; }
+    .cf { color: #ce93d8; }
+
+    /* ══════════════════════════════════
+       LAYOUT DUAL (HTML + CSS)
+    ══════════════════════════════════ */
+    .dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .dual .code-block { margin: 0; }
+    @media (max-width:640px) { .dual { grid-template-columns: 1fr; } }
+
+    /* ══════════════════════════════════
+       VISTA PREVIA (RESULTADO)
+    ══════════════════════════════════ */
+    .resultado-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      letter-spacing: .12em; text-transform: uppercase;
+      margin: 20px 0 8px;
+    }
+    .resultado-label::before,
+    .resultado-label::after { content:''; flex:1; height:1px; background: var(--borde); }
+
+    .preview-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 6px 28px rgba(123,31,162,.12);
+      border: 1px solid var(--borde);
+    }
+    .preview-bar {
+      background: #f1f1f1;
+      padding: 8px 14px;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .b-dots { display:flex; gap:5px; }
+    .b-dot  { width:10px; height:10px; border-radius:50%; }
+    .bd1{background:#ff5f57;} .bd2{background:#ffbd2e;} .bd3{background:#28c840;}
+    .b-url {
+      flex:1; background:#fff; border:1px solid #ddd; border-radius:4px;
+      padding:3px 10px; font-size:11px; color:#777; font-family:var(--mono);
+    }
+
+    /* ══════════════════════════════════
+       ESTILOS INTERNOS DE PREVIEWS
+       (aislados por contenedor único)
+    ══════════════════════════════════ */
+
+    /* — Preview P1: Estructura HTML — */
+    .prev1 { font-family: sans-serif; font-size: 13px; background:#fff; }
+    .prev1-hdr { background:#c2185b; color:#fff; padding:10px 16px; }
+    .prev1-hdr h1 { font-size:16px; font-weight:700; margin-bottom:2px; }
+    .prev1-hdr p  { font-size:11px; opacity:.8; margin:0; }
+    .prev1-nav { background:#880e4f; display:flex; gap:16px; padding:7px 16px; }
+    .prev1-nav a { color:rgba(255,255,255,.8); text-decoration:none; font-size:11px; }
+    .prev1-body { padding:14px 16px; }
+    .prev1-body h2 { font-size:15px; color:#7b1fa2; margin-bottom:6px; }
+    .prev1-body p  { font-size:12px; color:#555; line-height:1.6; margin-bottom:8px; }
+    .prev1-body hr { border:none; border-top:1px solid #f8bbd0; margin:10px 0; }
+    .prev1-ftr { background:#4a0072; color:rgba(255,255,255,.65); text-align:center; padding:8px; font-size:11px; }
+
+    /* — Preview P2: Clases e IDs — */
+    .prev2 { font-family:sans-serif; padding:14px; background:#fff; font-size:13px; }
+    .prev2 .caja-a { background:#fce4ec; border:2px solid #e91e8c; border-radius:8px; padding:10px 14px; margin-bottom:8px; }
+    .prev2 .caja-b { background:#f3e5f5; border:2px solid #7b1fa2; border-radius:8px; padding:10px 14px; margin-bottom:8px; }
+    .prev2 #unico  { background:#fff8e1; border:2px dashed #f57c00; border-radius:8px; padding:10px 14px; }
+    .prev2 h3 { font-size:13px; font-weight:700; color:#333; margin-bottom:3px; }
+    .prev2 p  { font-size:11px; color:#666; margin:0; }
+
+    /* — Preview P3: Box Model — */
+    .prev3 { font-family:sans-serif; padding:16px; background:#fafafa; font-size:12px; }
+    .prev3-margin  { background:rgba(255,152,0,.1); border:2px dashed #ff9800; padding:12px; border-radius:6px; position:relative; }
+    .prev3-border  { background:rgba(33,150,243,.08); border:6px solid #1e88e5; padding:10px; border-radius:4px; }
+    .prev3-padding { background:rgba(67,160,71,.1); border:2px dashed #43a047; padding:10px; border-radius:4px; text-align:center; }
+    .prev3-content { background:#e91e8c; color:#fff; font-size:11px; font-weight:700; padding:8px 14px; border-radius:4px; display:inline-block; }
+    .prev3-legend  { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; font-size:10px; color:#555; }
+    .prev3-dot     { width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:4px; }
+
+    /* — Preview P4: Tipografía — */
+    .prev4 { font-family:sans-serif; padding:18px; background:#fff; }
+    .prev4-h1 { font-size:24px; font-weight:900; color:#c2185b; letter-spacing:-1px; margin-bottom:4px; }
+    .prev4-sub { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#9c4076; margin-bottom:14px; }
+    .prev4-p  { font-size:13px; color:#444; line-height:1.7; margin-bottom:10px; }
+    .prev4-em { color:#e91e8c; font-weight:700; }
+    .prev4-q  { border-left:3px solid #e91e8c; padding-left:10px; font-style:italic; color:#7b1fa2; font-size:13px; }
+
+    /* — Preview P5: Colores y Fondos — */
+    .prev5 { font-family:sans-serif; font-size:13px; }
+    .prev5-hdr { background:linear-gradient(135deg,#e91e8c,#7b1fa2); padding:14px 16px; color:#fff; }
+    .prev5-hdr h2 { font-size:15px; margin-bottom:2px; }
+    .prev5-hdr p  { font-size:11px; opacity:.75; margin:0; }
+    .prev5-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px; background:#fce4ec; }
+    .prev5-chip { border-radius:8px; padding:12px; text-align:center; color:#fff; font-size:11px; font-weight:700; }
+    .prev5-ftr { background:#4a0072; color:rgba(255,255,255,.65); text-align:center; padding:8px; font-size:11px; }
+
+    /* — Preview P6: Flexbox — */
+    .prev6 { font-family:sans-serif; padding:12px; background:#f3e5f5; font-size:12px; }
+    .prev6-nav { background:#7b1fa2; display:flex; align-items:center; justify-content:space-between; padding:9px 14px; border-radius:8px; margin-bottom:10px; }
+    .prev6-nav .logo { color:#fff; font-size:13px; font-weight:700; }
+    .prev6-nav ul   { display:flex; gap:12px; list-style:none; }
+    .prev6-nav a    { color:rgba(255,255,255,.8); text-decoration:none; font-size:11px; }
+    .prev6-cards { display:flex; gap:8px; }
+    .prev6-card  { flex:1; background:#fff; border-radius:8px; padding:10px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .prev6-card strong { display:block; color:#7b1fa2; font-size:12px; margin-bottom:2px; }
+    .prev6-card span   { font-size:11px; color:#888; }
+
+    /* — Preview P7: Grid — */
+    .prev7 { font-family:sans-serif; padding:12px; background:#fce4ec; font-size:11px; font-weight:700; }
+    .prev7-layout { display:grid; grid-template-columns:1fr 2fr; gap:7px; }
+    .prev7-hdr { grid-column:1/-1; background:#e91e8c; color:#fff; padding:9px 12px; border-radius:6px; }
+    .prev7-side{ background:#7b1fa2; color:#fff; padding:10px; border-radius:6px; }
+    .prev7-main{ background:#fff; padding:10px; border-radius:6px; color:#555; font-weight:400; }
+    .prev7-ftr { grid-column:1/-1; background:#4a0072; color:rgba(255,255,255,.65); padding:8px 12px; border-radius:6px; text-align:center; }
+
+    /* — Preview P8: Hover y transiciones — */
+    .prev8 { font-family:sans-serif; padding:16px; background:#fff; }
+    .prev8-btns { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .prev8-btn { padding:9px 18px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; border:none; transition:all .3s; }
+    .pb-solido  { background:#e91e8c; color:#fff; }
+    .pb-solido:hover { background:#c2185b; transform:translateY(-3px); box-shadow:0 8px 20px rgba(194,24,91,.4); }
+    .pb-outline { background:transparent; color:#7b1fa2; border:2px solid #7b1fa2 !important; }
+    .pb-outline:hover { background:#7b1fa2; color:#fff; }
+    .pb-ghost   { background:#f3e5f5; color:#4a0072; }
+    .pb-ghost:hover { background:#e91e8c; color:#fff; transform:scale(1.04); }
+    .prev8-card { padding:14px; border:1px solid #e8d5f0; border-radius:10px; transition:all .3s; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .prev8-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(123,31,162,.2); border-color:#e91e8c; }
+    .prev8-card h4 { font-size:13px; color:#4a0072; margin-bottom:4px; }
+    .prev8-card p  { font-size:12px; color:#a08ab0; margin:0; }
+
+    /* ══════════════════════════════════
+       PROYECTO FINAL PREVIEW
+    ══════════════════════════════════ */
+    .pfinal { font-family:sans-serif; font-size:13px; color:#333; }
+    .pfinal-hdr { background:linear-gradient(135deg,#e91e8c,#7b1fa2); padding:12px 18px; color:#fff; display:flex; justify-content:space-between; align-items:center; }
+    .pfinal-hdr-logo { font-size:14px; font-weight:700; }
+    .pfinal-hdr-nav  { display:flex; gap:14px; list-style:none; }
+    .pfinal-hdr-nav a{ color:rgba(255,255,255,.85); text-decoration:none; font-size:11px; }
+
+    .pfinal-hero { background:linear-gradient(135deg,#fce4ec,#f8bbd0); padding:24px 18px; text-align:center; }
+    .pfinal-hero h2 { font-size:18px; font-weight:900; color:#880e4f; margin-bottom:5px; }
+    .pfinal-hero p  { font-size:11px; color:#ad1457; margin-bottom:12px; }
+    .pfinal-cta { display:inline-block; background:#e91e8c; color:#fff; padding:7px 18px; border-radius:6px; font-size:11px; font-weight:700; text-decoration:none; transition:all .25s; }
+    .pfinal-cta:hover { background:#c2185b; transform:translateY(-2px); }
+
+    .pfinal-body { padding:14px 18px; }
+    .pfinal-sec-title { font-size:13px; font-weight:700; color:#7b1fa2; border-bottom:2px solid #f8bbd0; padding-bottom:4px; margin-bottom:10px; }
+
+    .pfinal-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .pfinal-card { background:#fff; border:1px solid #f8bbd0; border-radius:7px; overflow:hidden; transition:transform .25s; }
+    .pfinal-card:hover { transform:translateY(-3px); }
+    .pfinal-card-img  { height:42px; }
+    .pfinal-card-body { padding:7px 9px; }
+    .pfinal-card-body h4 { font-size:11px; font-weight:700; color:#880e4f; margin-bottom:2px; }
+    .pfinal-card-body p  { font-size:10px; color:#777; margin:0; }
+
+    .pfinal-about { display:grid; grid-template-columns:48px 1fr; gap:10px; background:#fce4ec; border-radius:7px; padding:10px; margin-bottom:14px; align-items:start; }
+    .pfinal-avatar { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#e91e8c,#7b1fa2); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px; }
+    .pfinal-about h4 { font-size:12px; font-weight:700; color:#880e4f; margin-bottom:3px; }
+    .pfinal-about p  { font-size:10px; color:#ad1457; line-height:1.5; }
+
+    .pfinal-habilidades { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px; }
+    .pfinal-skill { background:#7b1fa2; color:#fff; font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px; }
+
+    .pfinal-tabla { width:100%; border-collapse:collapse; font-size:11px; margin-bottom:14px; }
+    .pfinal-tabla th { background:#e91e8c; color:#fff; padding:6px 8px; text-align:left; }
+    .pfinal-tabla td { padding:5px 8px; border-bottom:1px solid #f8bbd0; color:#444; }
+    .pfinal-tabla tr:nth-child(even) { background:#fce4ec; }
+
+    .pfinal-form { display:flex; flex-direction:column; gap:6px; }
+    .pfinal-form input,
+    .pfinal-form textarea { border:1px solid #f8bbd0; border-radius:4px; padding:6px 9px; font-size:11px; font-family:inherit; outline:none; }
+    .pfinal-form button { background:#e91e8c; color:#fff; border:none; padding:8px; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer; transition:background .2s; }
+    .pfinal-form button:hover { background:#c2185b; }
+    .pfinal-ftr { background:#4a0072; color:rgba(255,255,255,.65); text-align:center; padding:9px; font-size:10px; }
+
+    /* ══════════════════════════════════
+       TABLA COMPARATIVA
+    ══════════════════════════════════ */
+    .tabla-ref { width:100%; border-collapse:collapse; font-size:13px; margin:16px 0; }
+    .tabla-ref thead tr { background:var(--morado); }
+    .tabla-ref th { padding:10px 14px; color:#fff; font-size:11px; text-align:left; letter-spacing:.05em; text-transform:uppercase; }
+    .tabla-ref tbody tr { border-bottom:1px solid var(--borde); }
+    .tabla-ref tbody tr:nth-child(even) { background:var(--rosa-lt); }
+    .tabla-ref tbody tr:hover { background:#f3e5f5; }
+    .tabla-ref td { padding:9px 14px; color:var(--soft); vertical-align:top; }
+    .tabla-ref td:first-child { font-family:var(--mono); font-size:11px; color:var(--rosa); }
+
+    /* ══════════════════════════════════
+       REFLEXIÓN
+    ══════════════════════════════════ */
+    .reflexion {
+      background: linear-gradient(135deg, var(--morado-dk), var(--morado));
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      color: #fff;
+    }
+    .reflexion h3 { font-size:20px; color:#f48fb1; margin-bottom:14px; }
+    .reflexion p  { font-size:14px; line-height:1.85; color:#e1bee7; margin-bottom:12px; }
+    .reflexion p:last-child { margin-bottom:0; }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: #6a1b4d; color: #f8bbd0;
+      text-align: center; padding: 28px 20px;
+      font-size: 13px; line-height: 2;
+    }
+    footer strong { color:#fff; font-size:15px; display:block; }
+    .f-line { width:36px; height:2px; background:var(--rosa); margin:8px auto; border-radius:2px; }
+
+    @media (max-width:600px) {
+      .portada-inner h1 { font-size:2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ REGRESAR ══ -->
+<a href="index.html" class="btn-back">
+  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Regresar
+</a>
+
+<!-- ══ ÍNDICE ══ -->
+<nav class="idx">
+  <p class="idx-head">📋 Prácticas</p>
+  <a href="#p1"><span class="idx-n">1</span> Estructura HTML</a>
+  <a href="#p2"><span class="idx-n">2</span> Clases e IDs</a>
+  <a href="#p3"><span class="idx-n">3</span> Box Model</a>
+  <a href="#p4"><span class="idx-n">4</span> Tipografía</a>
+  <a href="#p5"><span class="idx-n">5</span> Colores y fondos</a>
+  <a href="#p6"><span class="idx-n">6</span> Flexbox</a>
+  <a href="#p7"><span class="idx-n">7</span> CSS Grid</a>
+  <a href="#p8"><span class="idx-n">8</span> Hover y transiciones</a>
+  <a href="#p9"><span class="idx-n">🎯</span> Proyecto final</a>
+</nav>
+
+<!-- ══ PORTADA ══ -->
+<header class="portada">
+  <div class="portada-bg">&lt;!DOCTYPE html&gt; &lt;html lang="es"&gt; &lt;head&gt; &lt;meta charset="UTF-8"&gt; &lt;title&gt;Mi página&lt;/title&gt;
+body { font-family: sans-serif; background: #fce4ec; color: #1a0022; }
+.card { background: #7b1fa2; border-radius: 14px; padding: 20px; transition: transform .3s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(123,31,162,.35); }
+display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+:root { --rosa: #e91e8c; --morado: #7b1fa2; --crema: #f5e6d0; }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }</div>
+  <div class="p-circle pc1"></div>
+  <div class="p-circle pc2"></div>
+  <div class="portada-inner">
+    <span class="p-tag">Tarea 05 · Cultura Digital 2</span>
+    <h1>Práctica con<br><em>HTML y CSS</em></h1>
+    <p class="p-sub">Estructura · Estilos · Resultados en vivo</p>
+    <div class="p-divider"></div>
+    <p class="p-desc">
+      Aprende haciendo. Cada práctica muestra el código HTML y CSS en paralelo,
+      y debajo puedes ver el resultado real en el navegador — sin salir de esta página.
+      Al terminar tendrás una página web personal completa.
+    </p>
+    <div class="p-pills">
+      <span>🧱 8 prácticas</span>
+      <span>👁 Resultados en vivo</span>
+      <span>💻 HTML + CSS juntos</span>
+      <span>🎯 Proyecto final</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ CONTENIDO ══ -->
+<div class="contenido">
+
+  <!-- ─────────────────────────────
+       P1 — ESTRUCTURA HTML5
+  ───────────────────────────── -->
+  <div class="practica" id="p1">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 01</span>
+      <div>
+        <h2>Estructura básica de HTML5</h2>
+        <p>El documento que todo archivo HTML debe tener</p>
+      </div>
+    </div>
+
+    <p>Todo archivo HTML comienza con la misma <strong>estructura mínima obligatoria</strong>. Sin ella el navegador puede no interpretar correctamente el código. Aquí está la base sobre la que construiremos todo el portafolio.</p>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+        <span class="fname">index.html — estructura base</span>
+      </div>
+      <pre><span class="hc">&lt;!-- 1. Declara HTML5 al navegador --&gt;</span>
+<span class="ht">&lt;!DOCTYPE</span> <span class="ha">html</span><span class="ht">&gt;</span>
+
+<span class="hc">&lt;!-- 2. Raíz del documento con idioma --&gt;</span>
+<span class="ht">&lt;html</span> <span class="ha">lang=</span><span class="hv">"es"</span><span class="ht">&gt;</span>
+
+<span class="ht">&lt;head&gt;</span>
+  <span class="hc">&lt;!-- Codificación de caracteres --&gt;</span>
+  <span class="ht">&lt;meta</span> <span class="ha">charset=</span><span class="hv">"UTF-8"</span><span class="ht">&gt;</span>
+  <span class="hc">&lt;!-- Adaptable a móviles --&gt;</span>
+  <span class="ht">&lt;meta</span> <span class="ha">name=</span><span class="hv">"viewport"</span>
+        <span class="ha">content=</span><span class="hv">"width=device-width, initial-scale=1.0"</span><span class="ht">&gt;</span>
+  <span class="hc">&lt;!-- Título en la pestaña del navegador --&gt;</span>
+  <span class="ht">&lt;title&gt;</span><span class="tx">Mi Portafolio</span><span class="ht">&lt;/title&gt;</span>
+  <span class="hc">&lt;!-- Enlazar hoja de estilos externa --&gt;</span>
+  <span class="ht">&lt;link</span> <span class="ha">rel=</span><span class="hv">"stylesheet"</span> <span class="ha">href=</span><span class="hv">"estilos.css"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/head&gt;</span>
+
+<span class="ht">&lt;body&gt;</span>
+
+  <span class="hc">&lt;!-- Etiquetas semánticas HTML5 --&gt;</span>
+  <span class="ht">&lt;header&gt;</span>
+    <span class="ht">&lt;h1&gt;</span><span class="tx">Cielo Alejandra</span><span class="ht">&lt;/h1&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">CBTIS 144 · Inteligencia Artificial</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/header&gt;</span>
+
+  <span class="ht">&lt;nav&gt;</span>
+    <span class="ht">&lt;a</span> <span class="ha">href=</span><span class="hv">"#inicio"</span><span class="ht">&gt;</span><span class="tx">Inicio</span><span class="ht">&lt;/a&gt;</span>
+    <span class="ht">&lt;a</span> <span class="ha">href=</span><span class="hv">"#tareas"</span><span class="ht">&gt;</span><span class="tx">Tareas</span><span class="ht">&lt;/a&gt;</span>
+    <span class="ht">&lt;a</span> <span class="ha">href=</span><span class="hv">"#contacto"</span><span class="ht">&gt;</span><span class="tx">Contacto</span><span class="ht">&lt;/a&gt;</span>
+  <span class="ht">&lt;/nav&gt;</span>
+
+  <span class="ht">&lt;main&gt;</span>
+    <span class="ht">&lt;h2&gt;</span><span class="tx">Bienvenido a mi sitio</span><span class="ht">&lt;/h2&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">Esta es mi primera página web con HTML5.</span><span class="ht">&lt;/p&gt;</span>
+    <span class="ht">&lt;hr&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">Soy <span class="ht">&lt;strong&gt;</span>estudiante<span class="ht">&lt;/strong&gt;</span> de
+       <span class="ht">&lt;em&gt;</span>Inteligencia Artificial<span class="ht">&lt;/em&gt;</span>.</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/main&gt;</span>
+
+  <span class="ht">&lt;footer&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">© 2025 Cielo Alejandra · CBTIS 144</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/footer&gt;</span>
+
+<span class="ht">&lt;/body&gt;</span>
+<span class="ht">&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 index.html</div>
+      </div>
+      <div class="prev1">
+        <div class="prev1-hdr">
+          <h1>Cielo Alejandra</h1>
+          <p>CBTIS 144 · Inteligencia Artificial</p>
+        </div>
+        <div class="prev1-nav">
+          <a href="#">Inicio</a><a href="#">Tareas</a><a href="#">Contacto</a>
+        </div>
+        <div class="prev1-body">
+          <h2>Bienvenido a mi sitio</h2>
+          <p>Esta es mi primera página web con HTML5.</p>
+          <hr>
+          <p>Soy <strong>estudiante</strong> de <em>Inteligencia Artificial</em>.</p>
+        </div>
+        <div class="prev1-ftr">© 2025 Cielo Alejandra · CBTIS 144</div>
+      </div>
+    </div>
+
+    <div class="tip"><strong>✓ Lo que ves:</strong> Sin CSS el navegador aplica estilos mínimos. La estructura semántica (header, nav, main, footer) ya da orden al contenido. En la siguiente práctica le agregaremos estilos.</div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P2 — CLASES E IDs
+  ───────────────────────────── -->
+  <div class="practica" id="p2">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 02</span>
+      <div>
+        <h2>Clases e IDs — conectar HTML con CSS</h2>
+        <p>Los selectores más importantes del desarrollo web</p>
+      </div>
+    </div>
+
+    <p>La <strong>clase</strong> (<code>.nombre</code>) se puede reutilizar en varios elementos. El <strong>ID</strong> (<code>#nombre</code>) es único en toda la página. Son el puente entre el HTML y el CSS.</p>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">index.html</span>
+        </div>
+        <pre><span class="hc">&lt;!-- Usando class (reutilizable) --&gt;</span>
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"caja-rosa"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;h3&gt;</span><span class="tx">Clase rosa</span><span class="ht">&lt;/h3&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Se puede repetir</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"caja-morada"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;h3&gt;</span><span class="tx">Clase morada</span><span class="ht">&lt;/h3&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">También reutilizable</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="hc">&lt;!-- Usando id (único en la página) --&gt;</span>
+<span class="ht">&lt;div</span> <span class="ha">id=</span><span class="hv">"unico"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Solo existe uno</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cm">/* .clase → punto + nombre */</span>
+<span class="cs">.caja-rosa</span> {
+  <span class="cp">background</span>:    <span class="cv">#fce4ec</span>;
+  <span class="cp">border</span>:        <span class="cn">2px</span> <span class="cv">solid</span> <span class="cv">#e91e8c</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">padding</span>:       <span class="cn">10px</span> <span class="cn">14px</span>;
+  <span class="cp">margin-bottom</span>: <span class="cn">8px</span>;
+}
+
+<span class="cs">.caja-morada</span> {
+  <span class="cp">background</span>:    <span class="cv">#f3e5f5</span>;
+  <span class="cp">border</span>:        <span class="cn">2px</span> <span class="cv">solid</span> <span class="cv">#7b1fa2</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">padding</span>:       <span class="cn">10px</span> <span class="cn">14px</span>;
+  <span class="cp">margin-bottom</span>: <span class="cn">8px</span>;
+}
+
+<span class="cm">/* #id → almohadilla + nombre */</span>
+<span class="cs">#unico</span> {
+  <span class="cp">background</span>:    <span class="cv">#fff8e1</span>;
+  <span class="cp">border</span>:        <span class="cn">2px</span> <span class="cv">dashed</span> <span class="cv">#f57c00</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">padding</span>:       <span class="cn">10px</span> <span class="cn">14px</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 index.html</div>
+      </div>
+      <div class="prev2">
+        <div class="caja-a"><h3>Clase rosa (.caja-rosa)</h3><p>Se puede reutilizar en múltiples elementos</p></div>
+        <div class="caja-b"><h3>Clase morada (.caja-morada)</h3><p>También reutilizable, diferente estilo</p></div>
+        <div id="unico"><p>ID único (#unico) — solo uno por página</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P3 — BOX MODEL
+  ───────────────────────────── -->
+  <div class="practica" id="p3">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 03</span>
+      <div>
+        <h2>Box Model — Margin, Border, Padding</h2>
+        <p>El concepto más importante para controlar el espacio en CSS</p>
+      </div>
+    </div>
+
+    <p>En CSS, <strong>todo elemento es una caja</strong>. De afuera hacia adentro: <strong>margin</strong> (espacio exterior) → <strong>border</strong> (borde visible) → <strong>padding</strong> (espacio interior) → <strong>content</strong> (el contenido real).</p>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">boxmodel.html</span>
+        </div>
+        <pre><span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"caja"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Soy el contenido</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"caja caja-2"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Más padding interno</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"caja caja-3"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Más margin externo</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cm">/* Siempre al inicio del CSS */</span>
+<span class="cs">*</span> {
+  <span class="cp">box-sizing</span>: <span class="cv">border-box</span>;
+}
+
+<span class="cs">.caja</span> {
+  <span class="cm">/* Contenido */</span>
+  <span class="cp">width</span>:      <span class="cv">100%</span>;
+  <span class="cp">background</span>: <span class="cf">rgba</span>(<span class="cn">233</span>,<span class="cn">30</span>,<span class="cn">140</span>,<span class="cn">.08</span>);
+
+  <span class="cm">/* Borde visible */</span>
+  <span class="cp">border</span>:        <span class="cn">2px</span> <span class="cv">solid</span> <span class="cv">#e91e8c</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+
+  <span class="cm">/* Espacio interno */</span>
+  <span class="cp">padding</span>: <span class="cn">8px</span> <span class="cn">14px</span>;
+
+  <span class="cm">/* Espacio externo */</span>
+  <span class="cp">margin-bottom</span>: <span class="cn">8px</span>;
+}
+
+<span class="cs">.caja-2</span> { <span class="cp">padding</span>: <span class="cn">20px</span>; }
+<span class="cs">.caja-3</span> { <span class="cp">margin</span>:  <span class="cn">20px</span>; }</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 boxmodel.html</div>
+      </div>
+      <div class="prev3">
+        <p class="p5-label" style="font-size:10px;color:#ff9800;font-weight:700;margin-bottom:6px;">← margin externo (naranja dashed)</p>
+        <div class="prev3-margin">
+          <div class="prev3-border">
+            <div class="prev3-padding">
+              <span class="prev3-content">contenido del elemento</span>
+            </div>
+          </div>
+        </div>
+        <div class="prev3-legend">
+          <span><span class="prev3-dot" style="background:rgba(255,152,0,.4);border:2px dashed #ff9800;"></span>margin</span>
+          <span><span class="prev3-dot" style="background:#1e88e5;"></span>border</span>
+          <span><span class="prev3-dot" style="background:rgba(67,160,71,.35);border:2px dashed #43a047;"></span>padding</span>
+          <span><span class="prev3-dot" style="background:#e91e8c;"></span>content</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nota"><strong>Regla fundamental:</strong> Siempre escribe <code>* &#123; box-sizing: border-box; &#125;</code> al inicio de tu CSS. Así el padding y el border quedan incluidos dentro del width definido y no rompen tu diseño.</div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P4 — TIPOGRAFÍA
+  ───────────────────────────── -->
+  <div class="practica" id="p4">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 04</span>
+      <div>
+        <h2>Tipografía con CSS</h2>
+        <p>font-family, font-size, font-weight, line-height, letter-spacing</p>
+      </div>
+    </div>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">tipografia.html</span>
+        </div>
+        <pre><span class="ht">&lt;h1</span> <span class="ha">class=</span><span class="hv">"titulo"</span><span class="ht">&gt;</span>
+  <span class="tx">Cultura Digital 2</span>
+<span class="ht">&lt;/h1&gt;</span>
+
+<span class="ht">&lt;p</span> <span class="ha">class=</span><span class="hv">"subtitulo"</span><span class="ht">&gt;</span>
+  <span class="tx">CBTIS 144 · IA</span>
+<span class="ht">&lt;/p&gt;</span>
+
+<span class="ht">&lt;p</span> <span class="ha">class=</span><span class="hv">"parrafo"</span><span class="ht">&gt;</span>
+  La <span class="ht">&lt;span</span> <span class="ha">class=</span><span class="hv">"resalte"</span><span class="ht">&gt;</span>
+    <span class="tx">inteligencia artificial</span>
+  <span class="ht">&lt;/span&gt;</span>
+  es la tecnología del futuro.
+<span class="ht">&lt;/p&gt;</span>
+
+<span class="ht">&lt;blockquote</span> <span class="ha">class=</span><span class="hv">"cita"</span><span class="ht">&gt;</span>
+  <span class="tx">"La web es para todos."</span>
+<span class="ht">&lt;/blockquote&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cs">.titulo</span> {
+  <span class="cp">font-size</span>:      <span class="cn">28px</span>;
+  <span class="cp">font-weight</span>:    <span class="cn">900</span>;
+  <span class="cp">color</span>:          <span class="cv">#c2185b</span>;
+  <span class="cp">letter-spacing</span>: <span class="cn">-1px</span>;
+  <span class="cp">margin-bottom</span>:  <span class="cn">4px</span>;
+}
+
+<span class="cs">.subtitulo</span> {
+  <span class="cp">font-size</span>:      <span class="cn">12px</span>;
+  <span class="cp">letter-spacing</span>: <span class="cn">3px</span>;
+  <span class="cp">text-transform</span>: <span class="cv">uppercase</span>;
+  <span class="cp">color</span>:          <span class="cv">#9c4076</span>;
+  <span class="cp">margin-bottom</span>:  <span class="cn">14px</span>;
+}
+
+<span class="cs">.parrafo</span> {
+  <span class="cp">font-size</span>:   <span class="cn">14px</span>;
+  <span class="cp">line-height</span>: <span class="cn">1.75</span>;
+  <span class="cp">color</span>:       <span class="cv">#555</span>;
+}
+
+<span class="cs">.resalte</span> {
+  <span class="cp">color</span>:       <span class="cv">#e91e8c</span>;
+  <span class="cp">font-weight</span>: <span class="cn">700</span>;
+}
+
+<span class="cs">.cita</span> {
+  <span class="cp">font-style</span>:  <span class="cv">italic</span>;
+  <span class="cp">color</span>:       <span class="cv">#7b1fa2</span>;
+  <span class="cp">border-left</span>: <span class="cn">3px</span> <span class="cv">solid</span> <span class="cv">#e91e8c</span>;
+  <span class="cp">padding-left</span>:<span class="cn">12px</span>;
+  <span class="cp">margin-top</span>:  <span class="cn">12px</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 tipografia.html</div>
+      </div>
+      <div class="prev4" style="padding:20px;">
+        <div class="prev4-h1">Cultura Digital 2</div>
+        <p class="prev4-sub">CBTIS 144 · Inteligencia Artificial</p>
+        <p class="prev4-p">La <span class="prev4-em">inteligencia artificial</span> es la tecnología más importante del siglo XXI y está transformando todos los sectores de la sociedad.</p>
+        <blockquote class="prev4-q">"La web es para todos." — Tim Berners-Lee</blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P5 — COLORES Y FONDOS
+  ───────────────────────────── -->
+  <div class="practica" id="p5">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 05</span>
+      <div>
+        <h2>Colores y fondos</h2>
+        <p>background-color, gradientes, box-shadow y opacity</p>
+      </div>
+    </div>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">colores.html</span>
+        </div>
+        <pre><span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"encabezado"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;h2&gt;</span><span class="tx">Mi Portafolio</span><span class="ht">&lt;/h2&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">Cultura Digital 2</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"cuadricula"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"chip rosa"</span><span class="ht">&gt;</span><span class="tx">HTML5</span><span class="ht">&lt;/div&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"chip morado"</span><span class="ht">&gt;</span><span class="tx">CSS3</span><span class="ht">&lt;/div&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"chip verde"</span><span class="ht">&gt;</span><span class="tx">Python</span><span class="ht">&lt;/div&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"chip naranja"</span><span class="ht">&gt;</span><span class="tx">IA</span><span class="ht">&lt;/div&gt;</span>
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cs">.encabezado</span> {
+  <span class="cm">/* Gradiente lineal */</span>
+  <span class="cp">background</span>: <span class="cf">linear-gradient</span>(
+    <span class="cn">135deg</span>, <span class="cv">#e91e8c</span>, <span class="cv">#7b1fa2</span>
+  );
+  <span class="cp">color</span>:      <span class="cv">white</span>;
+  <span class="cp">padding</span>:    <span class="cn">16px</span>;
+  <span class="cm">/* Sombra de caja */</span>
+  <span class="cp">box-shadow</span>: <span class="cn">0</span> <span class="cn">8px</span> <span class="cn">24px</span>
+    <span class="cf">rgba</span>(<span class="cn">233</span>,<span class="cn">30</span>,<span class="cn">140</span>,<span class="cn">.35</span>);
+}
+
+<span class="cs">.cuadricula</span> {
+  <span class="cp">display</span>:    <span class="cv">grid</span>;
+  <span class="cp">grid-template-columns</span>:
+    <span class="cv">1fr 1fr</span>;
+  <span class="cp">gap</span>:        <span class="cn">8px</span>;
+  <span class="cp">padding</span>:    <span class="cn">12px</span>;
+  <span class="cp">background</span>: <span class="cv">#fce4ec</span>;
+}
+
+<span class="cs">.chip</span> {
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">padding</span>:       <span class="cn">14px</span>;
+  <span class="cp">text-align</span>:    <span class="cv">center</span>;
+  <span class="cp">color</span>:         <span class="cv">white</span>;
+  <span class="cp">font-weight</span>:   <span class="cn">700</span>;
+}
+<span class="cs">.rosa</span>   {<span class="cp">background</span>:<span class="cv">#e91e8c</span>}
+<span class="cs">.morado</span> {<span class="cp">background</span>:<span class="cv">#7b1fa2</span>}
+<span class="cs">.verde</span>  {<span class="cp">background</span>:<span class="cv">#00897b</span>}
+<span class="cs">.naranja</span>{<span class="cp">background</span>:<span class="cv">#f57c00</span>}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 colores.html</div>
+      </div>
+      <div class="prev5">
+        <div class="prev5-hdr"><h2>Mi Portafolio</h2><p>Cultura Digital 2 · CBTIS 144</p></div>
+        <div class="prev5-grid">
+          <div class="prev5-chip" style="background:#e91e8c">HTML5</div>
+          <div class="prev5-chip" style="background:#7b1fa2">CSS3</div>
+          <div class="prev5-chip" style="background:#00897b">Python</div>
+          <div class="prev5-chip" style="background:#f57c00">IA</div>
+        </div>
+        <div class="prev5-ftr">© 2025 Cielo Alejandra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P6 — FLEXBOX
+  ───────────────────────────── -->
+  <div class="practica" id="p6">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 06</span>
+      <div>
+        <h2>Layouts con Flexbox</h2>
+        <p>display: flex para alinear en una dimensión</p>
+      </div>
+    </div>
+
+    <p>Flexbox resuelve la alineación en <strong>una dirección</strong> (fila o columna). Es perfecto para navbars, tarjetas en fila y centrar elementos. Se activa con <code>display: flex</code> en el padre.</p>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">flexbox.html</span>
+        </div>
+        <pre><span class="hc">&lt;!-- Navbar --&gt;</span>
+<span class="ht">&lt;nav</span> <span class="ha">class=</span><span class="hv">"barra-nav"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;span&gt;</span><span class="tx">🌸 Cielo</span><span class="ht">&lt;/span&gt;</span>
+  <span class="ht">&lt;ul&gt;</span>
+    <span class="ht">&lt;li&gt;&lt;a</span> <span class="ha">href=</span><span class="hv">"#"</span><span class="ht">&gt;</span><span class="tx">Inicio</span><span class="ht">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="ht">&lt;li&gt;&lt;a</span> <span class="ha">href=</span><span class="hv">"#"</span><span class="ht">&gt;</span><span class="tx">Blog</span><span class="ht">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="ht">&lt;li&gt;&lt;a</span> <span class="ha">href=</span><span class="hv">"#"</span><span class="ht">&gt;</span><span class="tx">Contacto</span><span class="ht">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="ht">&lt;/ul&gt;</span>
+<span class="ht">&lt;/nav&gt;</span>
+
+<span class="hc">&lt;!-- Cards en fila --&gt;</span>
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"fila"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"tarjeta"</span><span class="ht">&gt;</span>
+    <span class="ht">&lt;strong&gt;</span><span class="tx">HTML5</span><span class="ht">&lt;/strong&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">Estructura</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/div&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"tarjeta"</span><span class="ht">&gt;</span>
+    <span class="ht">&lt;strong&gt;</span><span class="tx">CSS3</span><span class="ht">&lt;/strong&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">Estilos</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/div&gt;</span>
+  <span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"tarjeta"</span><span class="ht">&gt;</span>
+    <span class="ht">&lt;strong&gt;</span><span class="tx">Python</span><span class="ht">&lt;/strong&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="tx">Lógica IA</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/div&gt;</span>
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cm">/* ─ NAVBAR ─ */</span>
+<span class="cs">.barra-nav</span> {
+  <span class="cp">display</span>:         <span class="cv">flex</span>;
+  <span class="cp">justify-content</span>: <span class="cv">space-between</span>;
+  <span class="cp">align-items</span>:     <span class="cv">center</span>;
+  <span class="cp">background</span>:      <span class="cv">#7b1fa2</span>;
+  <span class="cp">padding</span>:         <span class="cn">10px</span> <span class="cn">16px</span>;
+  <span class="cp">border-radius</span>:   <span class="cn">8px</span>;
+}
+<span class="cs">.barra-nav ul</span>{
+  <span class="cp">display</span>:   <span class="cv">flex</span>;
+  <span class="cp">gap</span>:       <span class="cn">14px</span>;
+  <span class="cp">list-style</span>:<span class="cv">none</span>;
+}
+<span class="cs">.barra-nav a</span>{
+  <span class="cp">color</span>:<span class="cf">rgba</span>(<span class="cn">255</span>,<span class="cn">255</span>,<span class="cn">255</span>,<span class="cn">.85</span>);
+  <span class="cp">text-decoration</span>:<span class="cv">none</span>;
+}
+
+<span class="cm">/* ─ TARJETAS EN FILA ─ */</span>
+<span class="cs">.fila</span> {
+  <span class="cp">display</span>:    <span class="cv">flex</span>;
+  <span class="cp">gap</span>:        <span class="cn">10px</span>;
+  <span class="cp">padding</span>:    <span class="cn">12px</span>;
+  <span class="cp">background</span>: <span class="cv">#f3e5f5</span>;
+}
+<span class="cs">.tarjeta</span> {
+  <span class="cp">flex</span>:          <span class="cn">1</span>;
+  <span class="cp">background</span>:    <span class="cv">white</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">padding</span>:       <span class="cn">10px</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 flexbox.html</div>
+      </div>
+      <div class="prev6">
+        <div class="prev6-nav">
+          <span class="logo">🌸 Cielo</span>
+          <ul><li><a href="#">Inicio</a></li><li><a href="#">Blog</a></li><li><a href="#">Contacto</a></li></ul>
+        </div>
+        <div class="prev6-cards">
+          <div class="prev6-card"><strong>HTML5</strong><span>Estructura web</span></div>
+          <div class="prev6-card"><strong>CSS3</strong><span>Estilos visuales</span></div>
+          <div class="prev6-card"><strong>Python</strong><span>Lógica e IA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P7 — CSS GRID
+  ───────────────────────────── -->
+  <div class="practica" id="p7">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 07</span>
+      <div>
+        <h2>Layouts con CSS Grid</h2>
+        <p>display: grid para filas y columnas simultáneas</p>
+      </div>
+    </div>
+
+    <p>CSS Grid permite diseñar en <strong>dos dimensiones a la vez</strong>. Es ideal para crear la estructura completa de una página: header, sidebar, contenido principal y footer en una sola cuadrícula.</p>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">grid.html</span>
+        </div>
+        <pre><span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"pagina"</span><span class="ht">&gt;</span>
+
+  <span class="ht">&lt;header</span> <span class="ha">class=</span><span class="hv">"g-header"</span><span class="ht">&gt;</span>
+    <span class="tx">Header</span>
+  <span class="ht">&lt;/header&gt;</span>
+
+  <span class="ht">&lt;aside</span> <span class="ha">class=</span><span class="hv">"g-sidebar"</span><span class="ht">&gt;</span>
+    <span class="tx">Sidebar</span>
+  <span class="ht">&lt;/aside&gt;</span>
+
+  <span class="ht">&lt;main</span> <span class="ha">class=</span><span class="hv">"g-main"</span><span class="ht">&gt;</span>
+    <span class="tx">Contenido principal</span>
+  <span class="ht">&lt;/main&gt;</span>
+
+  <span class="ht">&lt;footer</span> <span class="ha">class=</span><span class="hv">"g-footer"</span><span class="ht">&gt;</span>
+    <span class="tx">Footer</span>
+  <span class="ht">&lt;/footer&gt;</span>
+
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cs">.pagina</span> {
+  <span class="cp">display</span>: <span class="cv">grid</span>;
+  <span class="cm">/* sidebar 1fr | main 2fr */</span>
+  <span class="cp">grid-template-columns</span>:
+    <span class="cn">1fr</span> <span class="cn">2fr</span>;
+  <span class="cp">gap</span>: <span class="cn">8px</span>;
+}
+
+<span class="cm">/* ocupa TODA la fila */</span>
+<span class="cs">.g-header, .g-footer</span> {
+  <span class="cp">grid-column</span>: <span class="cv">1 / -1</span>;
+}
+
+<span class="cs">.g-header</span> {
+  <span class="cp">background</span>: <span class="cv">#e91e8c</span>;
+  <span class="cp">color</span>:      <span class="cv">white</span>;
+  <span class="cp">padding</span>:    <span class="cn">10px</span> <span class="cn">14px</span>;
+  <span class="cp">border-radius</span>:<span class="cn">6px</span>;
+}
+<span class="cs">.g-sidebar</span> {
+  <span class="cp">background</span>: <span class="cv">#7b1fa2</span>;
+  <span class="cp">color</span>:      <span class="cv">white</span>;
+  <span class="cp">padding</span>:    <span class="cn">12px</span>;
+  <span class="cp">border-radius</span>:<span class="cn">6px</span>;
+}
+<span class="cs">.g-main</span> {
+  <span class="cp">background</span>: <span class="cv">white</span>;
+  <span class="cp">padding</span>:    <span class="cn">12px</span>;
+  <span class="cp">border-radius</span>:<span class="cn">6px</span>;
+}
+<span class="cs">.g-footer</span> {
+  <span class="cp">background</span>: <span class="cv">#4a0072</span>;
+  <span class="cp">color</span>:<span class="cf">rgba</span>(<span class="cn">255</span>,<span class="cn">255</span>,<span class="cn">255</span>,<span class="cn">.65</span>);
+  <span class="cp">padding</span>: <span class="cn">8px</span>; <span class="cp">text-align</span>:<span class="cv">center</span>;
+  <span class="cp">border-radius</span>:<span class="cn">6px</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa en el navegador</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 grid.html</div>
+      </div>
+      <div class="prev7">
+        <div class="prev7-layout">
+          <div class="prev7-hdr">Header — grid-column: 1 / -1 (toda la fila)</div>
+          <div class="prev7-side">Sidebar<br><span style="font-weight:400;font-size:10px;opacity:.8">1fr</span></div>
+          <div class="prev7-main">Contenido principal — zona más amplia<br><small style="color:#aaa">2fr</small></div>
+          <div class="prev7-ftr">Footer — grid-column: 1 / -1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P8 — HOVER Y TRANSICIONES
+  ───────────────────────────── -->
+  <div class="practica" id="p8">
+    <div class="prac-head">
+      <span class="prac-num">Práctica 08</span>
+      <div>
+        <h2>Hover y transiciones CSS</h2>
+        <p>Interactividad sin JavaScript — pasa el cursor para ver</p>
+      </div>
+    </div>
+
+    <p>La pseudo-clase <code>:hover</code> aplica estilos cuando el usuario pasa el cursor. Con <code>transition</code> el cambio ocurre de forma <strong>suave y animada</strong> en lugar de instantánea.</p>
+
+    <div class="dual">
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">hover.html</span>
+        </div>
+        <pre><span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"botones"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;button</span> <span class="ha">class=</span><span class="hv">"btn-s"</span><span class="ht">&gt;</span>
+    <span class="tx">Sólido</span>
+  <span class="ht">&lt;/button&gt;</span>
+  <span class="ht">&lt;button</span> <span class="ha">class=</span><span class="hv">"btn-o"</span><span class="ht">&gt;</span>
+    <span class="tx">Outline</span>
+  <span class="ht">&lt;/button&gt;</span>
+  <span class="ht">&lt;button</span> <span class="ha">class=</span><span class="hv">"btn-g"</span><span class="ht">&gt;</span>
+    <span class="tx">Ghost</span>
+  <span class="ht">&lt;/button&gt;</span>
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="ht">&lt;div</span> <span class="ha">class=</span><span class="hv">"card-hover"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;h4&gt;</span><span class="tx">Pasa el cursor aquí</span><span class="ht">&lt;/h4&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="tx">La card sube al hacer hover</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+          <span class="fname">estilos.css</span>
+        </div>
+        <pre><span class="cs">.btn-s</span> {
+  <span class="cp">background</span>:    <span class="cv">#e91e8c</span>;
+  <span class="cp">color</span>:         <span class="cv">white</span>;
+  <span class="cp">border</span>:        <span class="cv">none</span>;
+  <span class="cp">padding</span>:       <span class="cn">9px</span> <span class="cn">20px</span>;
+  <span class="cp">border-radius</span>: <span class="cn">8px</span>;
+  <span class="cp">cursor</span>:        <span class="cv">pointer</span>;
+  <span class="cm">/* animación suave */</span>
+  <span class="cp">transition</span>:    <span class="cv">all</span> <span class="cn">.3s</span> <span class="cv">ease</span>;
+}
+<span class="cm">/* estado al pasar el cursor */</span>
+<span class="cs">.btn-s:hover</span> {
+  <span class="cp">background</span>: <span class="cv">#c2185b</span>;
+  <span class="cp">transform</span>:
+    <span class="cf">translateY</span>(<span class="cn">-3px</span>);
+  <span class="cp">box-shadow</span>: <span class="cn">0</span> <span class="cn">8px</span> <span class="cn">20px</span>
+    <span class="cf">rgba</span>(<span class="cn">194</span>,<span class="cn">24</span>,<span class="cn">91</span>,<span class="cn">.4</span>);
+}
+
+<span class="cs">.card-hover</span> {
+  <span class="cp">border</span>:        <span class="cn">1px</span> <span class="cv">solid</span> <span class="cv">#e8d5f0</span>;
+  <span class="cp">border-radius</span>: <span class="cn">10px</span>;
+  <span class="cp">padding</span>:       <span class="cn">14px</span>;
+  <span class="cp">margin-top</span>:    <span class="cn">12px</span>;
+  <span class="cm">/* transición en todo */</span>
+  <span class="cp">transition</span>:    <span class="cv">all</span> <span class="cn">.3s</span> <span class="cv">ease</span>;
+}
+<span class="cs">.card-hover:hover</span> {
+  <span class="cp">transform</span>:
+    <span class="cf">translateY</span>(<span class="cn">-5px</span>);
+  <span class="cp">box-shadow</span>: <span class="cn">0</span> <span class="cn">12px</span> <span class="cn">30px</span>
+    <span class="cf">rgba</span>(<span class="cn">123</span>,<span class="cn">31</span>,<span class="cn">162</span>,<span class="cn">.2</span>);
+  <span class="cp">border-color</span>: <span class="cv">#e91e8c</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="resultado-label">Vista previa — pasa el cursor sobre los elementos</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 hover.html</div>
+      </div>
+      <div class="prev8">
+        <div class="prev8-btns">
+          <button class="prev8-btn pb-solido">Sólido (hover)</button>
+          <button class="prev8-btn pb-outline">Outline (hover)</button>
+          <button class="prev8-btn pb-ghost">Ghost (hover)</button>
+        </div>
+        <div class="prev8-card">
+          <h4>Pasa el cursor por esta tarjeta</h4>
+          <p>Se eleva con translateY(-5px) y aparece la sombra morada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────
+       P9 — PROYECTO FINAL
+  ───────────────────────────── -->
+  <div class="practica" id="p9">
+    <div class="prac-head">
+      <span class="prac-num">🎯 Proyecto Final</span>
+      <div>
+        <h2>Página web completa — HTML + CSS</h2>
+        <p>Todo lo aprendido integrado en un portafolio personal real</p>
+      </div>
+    </div>
+
+    <p>Aplicando todas las prácticas anteriores: <strong>estructura HTML semántica</strong>, variables CSS, Flexbox para la navegación, Grid para las tarjetas, tipografía estilizada, colores con gradiente y efectos hover.</p>
+
+    <div class="nota"><strong>Este es el objetivo:</strong> Una página personal completa con header, hero, tarjetas de tareas, sección "sobre mí", habilidades, tabla de calificaciones y formulario de contacto.</div>
+
+    <div class="resultado-label">Resultado final — página web completa</div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="b-dots"><div class="b-dot bd1"></div><div class="b-dot bd2"></div><div class="b-dot bd3"></div></div>
+        <div class="b-url">📄 portafolio-cielo.html</div>
+      </div>
+      <div class="pfinal">
+        <!-- Header -->
+        <div class="pfinal-hdr">
+          <span class="pfinal-hdr-logo">🌸 Cielo Alejandra</span>
+          <ul class="pfinal-hdr-nav">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Tareas</a></li>
+            <li><a href="#">Sobre mí</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Hero -->
+        <div class="pfinal-hero">
+          <h2>Portafolio · Cultura Digital 2</h2>
+          <p>Estudiante de Inteligencia Artificial · CBTIS 144</p>
+          <a href="#" class="pfinal-cta">Ver mis tareas →</a>
+        </div>
+
+        <!-- Body -->
+        <div class="pfinal-body">
+
+          <!-- Tarjetas de tareas -->
+          <p class="pfinal-sec-title">Mis Tareas</p>
+          <div class="pfinal-cards">
+            <div class="pfinal-card">
+              <div class="pfinal-card-img" style="background:linear-gradient(135deg,#e91e8c,#7b1fa2)"></div>
+              <div class="pfinal-card-body"><h4>Tim Berners-Lee</h4><p>Padre de la web</p></div>
+            </div>
+            <div class="pfinal-card">
+              <div class="pfinal-card-img" style="background:linear-gradient(135deg,#00897b,#1a0030)"></div>
+              <div class="pfinal-card-body"><h4>Lenguajes</h4><p>HTML, CSS, Python</p></div>
+            </div>
+            <div class="pfinal-card">
+              <div class="pfinal-card-img" style="background:linear-gradient(135deg,#7b1fa2,#00695c)"></div>
+              <div class="pfinal-card-body"><h4>Guía HTML5</h4><p>Desde cero</p></div>
+            </div>
+          </div>
+
+          <!-- Sobre mí -->
+          <p class="pfinal-sec-title">Sobre mí</p>
+          <div class="pfinal-about">
+            <div class="pfinal-avatar">C</div>
+            <div>
+              <h4>Cielo Alejandra Argueta Lucas</h4>
+              <p>Estudiante del CBTIS 144, especialidad Inteligencia Artificial. Apasionada por la tecnología, el diseño web y la programación.</p>
+            </div>
+          </div>
+
+          <!-- Habilidades -->
+          <p class="pfinal-sec-title">Habilidades</p>
+          <div class="pfinal-habilidades">
+            <span class="pfinal-skill">HTML5</span>
+            <span class="pfinal-skill">CSS3</span>
+            <span class="pfinal-skill">JavaScript</span>
+            <span class="pfinal-skill">Python</span>
+            <span class="pfinal-skill">IA Básica</span>
+            <span class="pfinal-skill">Diseño Web</span>
+          </div>
+
+          <!-- Tabla -->
+          <p class="pfinal-sec-title">Calificaciones</p>
+          <table class="pfinal-tabla">
+            <thead><tr><th>Materia</th><th>Parcial 1</th><th>Parcial 2</th><th>Final</th></tr></thead>
+            <tbody>
+              <tr><td>Cultura Digital</td><td>90</td><td>95</td><td>92</td></tr>
+              <tr><td>Programación</td><td>88</td><td>92</td><td>90</td></tr>
+              <tr><td>IA Fundamentos</td><td>94</td><td>97</td><td>96</td></tr>
+            </tbody>
+          </table>
+
+          <!-- Contacto -->
+          <p class="pfinal-sec-title">Contacto</p>
+          <div class="pfinal-form">
+            <input type="text" placeholder="Tu nombre completo" disabled>
+            <input type="email" placeholder="Tu correo electrónico" disabled>
+            <textarea placeholder="Tu mensaje..." disabled style="resize:none;height:52px;font-family:inherit"></textarea>
+            <button disabled>Enviar mensaje</button>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="pfinal-ftr">
+          © 2025 Cielo Alejandra Argueta Lucas · CBTIS 144 · Especialidad: Inteligencia Artificial
+        </div>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top:16px">
+      <strong>✓ ¡Lo lograste!</strong> Esta es la página que construyes combinando estructura HTML semántica + CSS con variables, Flexbox, Grid, tipografía, colores y efectos hover. Cada sección de esta práctica fue un bloque de este resultado final.
+    </div>
+  </div>
+
+  <!-- REFLEXIÓN -->
+  <div class="reflexion">
+    <h3>💡 Lo Que Aprendí</h3>
+    <p>
+      Esta práctica me enseñó que <strong>HTML y CSS son inseparables</strong>. HTML le da estructura al contenido — define qué es cada cosa — y CSS le da vida visual: colores, forma, espacio y movimiento. Sin HTML el CSS no tiene sobre qué actuar; sin CSS el HTML es texto plano sin personalidad.
+    </p>
+    <p>
+      El momento en que más aprendí fue al ver el <strong>resultado en vivo</strong> al lado del código. Poder ver exactamente cómo cada propiedad CSS cambia el aspecto de un elemento hace que todo tenga sentido de inmediato.
+    </p>
+    <p>
+      Como estudiante de Inteligencia Artificial, estas herramientas me permiten crear interfaces para mis proyectos de IA. Un modelo inteligente sin buena interfaz no llega al usuario — HTML y CSS son el puente entre la tecnología y las personas que la usan.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <strong>CBTIS 144</strong>
+  <div class="f-line"></div>
+  <p>Especialidad: Inteligencia Artificial</p>
+  <p>Cielo Alejandra Argueta Lucas</p>
+</footer>
+
+</body>
+</html>

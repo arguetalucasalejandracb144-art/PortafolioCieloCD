@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Cultura Digital 2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7e0ec;
+    }
+
+    /* ══════════════════════════
+       PORTADA
+    ══════════════════════════ */
+    .portada {
+      background: linear-gradient(160deg, #f48fb1, #e91e8c, #c2185b);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .portada-inner {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 50px 40px 40px;
+      max-width: 540px;
+      width: 100%;
+    }
+
+    .label-portafolio {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ffe0f0;
+      margin-bottom: 4px;
+    }
+
+    .titulo-grande {
+      font-size: 52px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.05;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      margin-bottom: 12px;
+    }
+
+    .especialidad {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffe0f0;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: rgba(255,255,255,0.6);
+      margin: 0 auto 22px;
+      border-radius: 2px;
+    }
+
+    .by-text {
+      font-size: 13px;
+      color: #ffe0f0;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .autor-nombre {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    /* Redes sociales horizontales */
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .red-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .red-link:hover { background: rgba(255,255,255,0.35); }
+    .red-link svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    /* ══════════════════════════
+       SECCIÓN TAREAS
+    ══════════════════════════ */
+    .tareas-section {
+      background: #f5e6d0;
+      padding: 50px 24px 60px;
+    }
+
+    .tareas-section h2 {
+      text-align: center;
+      font-size: 26px;
+      color: #6a1b4d;
+      margin-bottom: 6px;
+    }
+
+    .subtitulo-sec {
+      text-align: center;
+      font-size: 12px;
+      color: #9c4076;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    /* Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════
+       CARD
+    ══════════════════════════ */
+    .card {
+      background: #7b1fa2;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(123,31,162,0.3);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+     
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px rgba(123,31,162,0.45);
+    }
+
+    /* Mitad superior — imagen */
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .card:hover .card-img img { transform: scale(1.07); }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    /* Mitad inferior — texto */
+    .card-body {
+      padding: 16px 18px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-titulo {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #1a0022;
+      line-height: 1.6;
+      flex: 1;
+      opacity: 0.85;
+    }
+
+    /* Botón */
+    .card-footer {
+      padding: 0 18px 16px;
+    }
+
+    .btn-ver {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #e91e8c;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 11px 0;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-ver:hover { background: #c2185b; }
+
+    /* ══════════════════════════
+       FOOTER
+    ══════════════════════════ */
+    footer {
+      background: #6a1b4d;
+      color: #f8bbd0;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: #ffffff;
+      font-size: 18px;
+      display: block;
+    }
+
+    .footer-linea {
+      width: 40px;
+      height: 2px;
+      background: #e91e8c;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .titulo-grande { font-size: 36px; }
+      .portada-inner { padding: 36px 18px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ PORTADA ════════ -->
+<section class="portada">
+  <div class="portada-inner">
+
+    <p class="label-portafolio">portafolio</p>
+    <h1 class="titulo-grande">Cultura<br>Digital 2</h1>
+    <p class="especialidad">Inteligencia Artificial</p>
+
+    <div class="divider"></div>
+
+    <p class="by-text">by</p>
+    <p class="autor-nombre">Cielo Alejandra</p>
+
+    <!-- Redes sociales en horizontal -->
+    <div class="redes">
+
+      <a href="https://www.Facebook.com/Alejandra lc.dev" class="red-link">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3H13v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+        Facebook
+      </a>
+
+      <a href="https://www.Instagram.com/aleexzaa_xx_" class="red-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.772 1.153 4.9 4.9 0 0 1 1.153 1.772c.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.772 4.9 4.9 0 0 1-1.772 1.153c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.772-1.153A4.9 4.9 0 0 1 1.63 19.28c-.163-.46-.35-1.26-.403-2.43C1.17 15.584 1.16 15.204 1.16 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43A4.9 4.9 0 0 1 2.786 2.95 4.9 4.9 0 0 1 4.558 1.8c.46-.163 1.26-.35 2.43-.403C8.254 1.34 8.634 1.328 12 1.328v.835zm0 1.838c-3.15 0-3.505.012-4.757.07-1.06.048-1.635.222-2.018.37a3.07 3.07 0 0 0-1.14.742 3.07 3.07 0 0 0-.742 1.14c-.148.383-.322.958-.37 2.018-.058 1.252-.07 1.607-.07 4.757s.012 3.505.07 4.757c.048 1.06.222 1.635.37 2.018.175.452.41.82.742 1.14.32.332.688.567 1.14.742.383.148.958.322 2.018.37 1.252.058 1.607.07 4.757.07s3.505-.012 4.757-.07c1.06-.048 1.635-.222 2.018-.37a3.07 3.07 0 0 0 1.14-.742 3.07 3.07 0 0 0 .742-1.14c.148-.383.322-.958.37-2.018.058-1.252.07-1.607.07-4.757s-.012-3.505-.07-4.757c-.048-1.06-.222-1.635-.37-2.018a3.07 3.07 0 0 0-.742-1.14 3.07 3.07 0 0 0-1.14-.742c-.383-.148-.958-.322-2.018-.37-1.252-.058-1.607-.07-4.757-.07zM12 6.865a5.135 5.135 0 1 1 0 10.27 5.135 5.135 0 0 1 0-10.27zm0 1.838a3.297 3.297 0 1 0 0 6.594 3.297 3.297 0 0 0 0-6.594zm5.338-3.205a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+        Instagram
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TAREAS ════════ -->
+<section class="tareas-section">
+  <h2>Mis Tareas</h2>
+  <p class="subtitulo-sec">Cultura Digital 2 · Inteligencia Artificial</p>
+
+  <div class="cards-grid">
+
+    <!-- CARD 1 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="imagenes/tim.jpg"width="100%" height="">
+
+       
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">El padre del internet</p>
+        <p class="card-desc">Tim Berners Lee es considerado el padre del internet, creador de la www.</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea1.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <div class="card-img">
+      <img src="imagenes/lenguajes.jpg"width="100%" height="">
+
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Lenguajes de diseño y programacion</p>
+        <p class="card-desc">Existen difrentes lenguajes,cada uno con un enfoque especifico, existen lenguajes de diseño y maquetacion y lenguaje de programacion .</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea2.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <div class="card-img">
+       <img src="imagenes/guia.jpg"width="100%" height="">
+
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Guia para aprender html5</p>
+        <p class="card-desc">Entender la estructura y sematica de la web.</p>
+
+      </div>
+      <div class="card-footer">
+        <a href="tarea3.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+      <div class="card-img">
+      <img src="imagenes/guia.webp"width="100%" height="">
+               
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Guia para aprender css3</p>
+        <p class="card-desc">aprender a dominar la sintaxis (selectores, propiedades,valores).</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea4.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="imagenes/Practica.jpg"width="100%" height="">
+             
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Practica con HTML Y CSS</p>
+        <p class="card-desc">En esta practica se hace el uso de la estructura basica de HTML Y CSS, para familiarizarse con la estructura de codigo.</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea5.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="imagenes/concepto.png"width="100%" height="">
+             
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Conceptos generales de Python.</p>
+        <p class="card-desc">Es un lenguaje de programacion facil de aprender y muy utilizado en el desarrollo web.</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea6.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+<!-- CARD 7 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="imagenes/arduino.jpg"width="100%" height="">
+             
+      </div>
+      <div class="card-body">
+        <p class="card-titulo">Componentes de arduinos.</p>
+        <p class="card-desc">(Sensores y demas hardware compatible con arduino).</p>
+      </div>
+      <div class="card-footer">
+        <a href="tarea7.html" class="btn-ver">Ver Tarea</a>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <strong>CBTIS 144</strong>
+  <div class="footer-linea"></div>
+  <p>Especialidad: Inteligencia Artificial</p>
+  <p>Cielo Alejandra Argueta Lucas</p>
+</footer>
+
+</body>
+</html>

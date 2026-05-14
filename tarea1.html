@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarea 01 – Tim Berners-Lee</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5e6d0;
+      color: #1a0022;
+    }
+
+    /* ══════════════════════════════════
+       BOTÓN REGRESAR (fijo, siempre visible)
+    ══════════════════════════════════ */
+    .btn-back {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(106,27,77,0.92);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 10px 18px 10px 14px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transition: background 0.2s, transform 0.15s;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-back:hover {
+      background: #c2185b;
+      transform: translateX(-3px);
+    }
+
+    .btn-back svg {
+      width: 16px;
+      height: 16px;
+      fill: white;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════
+       PORTADA DE LA TAREA
+       (diferente a la portada principal:
+        fondo oscuro, diseño lateral)
+    ══════════════════════════════════ */
+    .tarea-portada {
+      background: linear-gradient(135deg, #1a0022 0%, #4a0072 50%, #7b1fa2 100%);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Círculos decorativos de fondo */
+    .tarea-portada::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(233,30,140,0.2);
+      top: -100px; right: -100px;
+    }
+
+    .tarea-portada::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(233,30,140,0.07);
+      bottom: -60px; left: -60px;
+    }
+
+    .portada-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 960px;
+      width: 100%;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Lado izquierdo: texto */
+    .portada-texto {
+      color: white;
+    }
+
+    .portada-tag {
+      display: inline-block;
+      background: #e91e8c;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    .portada-texto h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .portada-texto h1 span {
+      color: #f48fb1;
+    }
+
+    .portada-subtitulo {
+      font-size: 15px;
+      color: #ce93d8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .portada-divider {
+      width: 50px;
+      height: 3px;
+      background: #e91e8c;
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    .portada-intro {
+      font-size: 14px;
+      color: #e1bee7;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    /* Datos rápidos */
+    .datos-rapidos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dato {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #f3e5f5;
+    }
+
+    .dato-icon {
+      width: 30px;
+      height: 30px;
+      background: rgba(233,30,140,0.25);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dato-icon svg {
+      width: 16px; height: 16px; fill: #f48fb1;
+    }
+
+    /* Lado derecho: foto */
+    .portada-foto {
+      position: relative;
+    }
+
+    .portada-foto img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      display: block;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .foto-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 20px;
+      background: #e91e8c;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(233,30,140,0.4);
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════════════
+       CONTENIDO PRINCIPAL
+    ══════════════════════════════════ */
+    .contenido {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 70px;
+    }
+
+    /* Sección genérica */
+    .seccion {
+      margin-bottom: 50px;
+    }
+
+    .seccion-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #6a1b4d;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e91e8c;
+    }
+
+    .seccion-titulo svg {
+      width: 22px; height: 22px; fill: #e91e8c; flex-shrink: 0;
+    }
+
+    .seccion p {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #2d0d1f;
+      margin-bottom: 12px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 20px;
+      position: relative;
+      padding-bottom: 28px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 44px;
+      top: 30px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #e91e8c, rgba(233,30,140,0.1));
+    }
+
+    .timeline-año {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .año-badge {
+      display: inline-block;
+      background: #7b1fa2;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+
+    .timeline-contenido {
+      background: #ffffff;
+      border-left: 3px solid #e91e8c;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+    }
+
+    .timeline-contenido h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #6a1b4d;
+      margin-bottom: 5px;
+    }
+
+    .timeline-contenido p {
+      font-size: 13px;
+      color: #4a1a3e;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Cards de aportaciones */
+    .aport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .aport-card {
+      background: #7b1fa2;
+      border-radius: 12px;
+      padding: 20px 18px;
+      color: white;
+    }
+
+    .aport-card .aport-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .aport-card .aport-icon svg { width: 22px; height: 22px; fill: #f48fb1; }
+    .aport-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: #f8bbd0; }
+    .aport-card p { font-size: 12px; line-height: 1.65; color: #e1bee7; margin: 0; }
+
+    /* Cita destacada */
+    .cita {
+      background: linear-gradient(135deg, #4a0072, #7b1fa2);
+      border-radius: 14px;
+      padding: 32px 30px;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .cita::before {
+      content: '"';
+      font-size: 100px;
+      color: rgba(255,255,255,0.08);
+      font-family: Georgia, serif;
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .cita blockquote {
+      font-size: 16px;
+      font-style: italic;
+      color: #f3e5f5;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+    }
+
+    .cita cite {
+      font-size: 12px;
+      color: #ce93d8;
+      font-style: normal;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Logros / premios */
+    .logros-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .logro {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: white;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border-left: 4px solid #7b1fa2;
+    }
+
+    .logro-año {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e91e8c;
+      min-width: 42px;
+      padding-top: 1px;
+    }
+
+    .logro-texto {
+      font-size: 13px;
+      color: #2d0d1f;
+      line-height: 1.6;
+    }
+
+    .logro-texto strong { color: #6a1b4d; }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: #6a1b4d;
+      color: #f8bbd0;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: #ffffff;
+      font-size: 17px;
+      display: block;
+    }
+
+    .footer-linea {
+      width: 40px;
+      height: 2px;
+      background: #e91e8c;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 680px) {
+      .portada-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portada-foto {
+        order: -1;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .portada-texto h1 { font-size: 34px; }
+
+      .aport-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .aport-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ BOTÓN REGRESAR ════════ -->
+  <a href="index.html" class="btn-back">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    Regresar
+  </a>
+
+  <!-- ════════ PORTADA DE LA TAREA ════════ -->
+  <section class="tarea-portada">
+    <div class="portada-grid">
+
+      <!-- Texto izquierdo -->
+      <div class="portada-texto">
+        <span class="portada-tag">Tarea 01 · Cultura Digital 2</span>
+
+        <h1>Tim<br><span>Berners-Lee</span></h1>
+        <p class="portada-subtitulo">El padre de la World Wide Web</p>
+        <div class="portada-divider"></div>
+
+        <p class="portada-intro">
+          Un científico británico que, sin buscar fama ni fortuna,
+          cambió la historia de la humanidad al inventar la World Wide Web
+          y decidir regalarla al mundo de forma gratuita.
+        </p>
+
+        <div class="datos-rapidos">
+          <div class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            </div>
+            Londres, Inglaterra · 8 de junio de 1955
+          </div>
+          <div class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            </div>
+            Física · Universidad de Oxford, 1976
+          </div>
+          <div class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            </div>
+            Inventó la WWW en 1989 en el CERN, Suiza
+          </div>
+          <div class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+            </div>
+            Premio Turing 2016 · "Nobel" de la Informática
+          </div>
+        </div>
+      </div>
+
+      <!-- Foto derecha -->
+      <div class="portada-foto">
+        <img
+          src="https://images.unsplash.com/photo-1580927752452-89d86da3fa0a?w=500&q=80"
+          alt="Programación y tecnología web"
+          onerror="this.onerror=null;this.src='https://placehold.co/400x500/4a0072/f48fb1?text=Tim+Berners-Lee'">
+        <div class="foto-badge">🌐 Inventor de la WWW — 1989</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ CONTENIDO ════════ -->
+  <div class="contenido">
+
+    <!-- Quién es -->
+    <div class="seccion">
+      <h2 class="seccion-titulo">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        ¿Quién es Tim Berners-Lee?
+      </h2>
+      <p>
+        <strong>Timothy John Berners-Lee</strong> nació el 8 de junio de 1955 en Londres, Reino Unido. 
+        Es un científico de la computación británico considerado universalmente como el 
+        <strong>padre de la World Wide Web</strong>. Sus padres, Conway Berners-Lee y Mary Lee Woods, 
+        eran matemáticos que trabajaron en la construcción del primer computador comercial, el 
+        Ferranti Mark 1, lo que rodeó a Tim de tecnología desde su infancia.
+      </p>
+      <p>
+        Estudió Física en el Queen's College de la Universidad de Oxford, donde se graduó en 1976. 
+        Durante su paso por la universidad ya mostraba su ingenio: fabricó su propia computadora 
+        usando un viejo televisor comprado en un taller de reparaciones. En 1980 entró al CERN 
+        (Organización Europea para la Investigación Nuclear) en Suiza, donde desarrollaría el 
+        invento que cambiaría el mundo para siempre.
+      </p>
+    </div>
+
+    <!-- Cita destacada -->
+    <div class="cita">
+      <blockquote>
+        "La web es más una creación social que técnica. La diseñé para un efecto social —para ayudar
+        a las personas a trabajar juntas— y no como un juguete técnico."
+      </blockquote>
+      <cite>— Tim Berners-Lee</cite>
+    </div>
+
+    <!-- Línea del tiempo -->
+    <div class="seccion">
+      <h2 class="seccion-titulo">
+        <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        Línea del Tiempo
+      </h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1955</span></div>
+          <div class="timeline-contenido">
+            <h4>Nacimiento en Londres</h4>
+            <p>Nace en el sudoeste de Londres. Sus padres matemáticos participaron en el desarrollo de las primeras computadoras comerciales.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1976</span></div>
+          <div class="timeline-contenido">
+            <h4>Graduado en Oxford</h4>
+            <p>Se licencia en Física en el Queen's College de la Universidad de Oxford. Ya fabricaba computadoras por su cuenta.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1980</span></div>
+          <div class="timeline-contenido">
+            <h4>Llega al CERN</h4>
+            <p>Trabaja en el CERN, el mayor laboratorio de física de partículas de Europa. Desarrolla ENQUIRE, un programa de gestión de información basado en hipertexto.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1989</span></div>
+          <div class="timeline-contenido">
+            <h4>La propuesta que cambió el mundo</h4>
+            <p>El 12 de marzo presenta su propuesta de la World Wide Web al CERN. Su jefe Mike Sendall la calificó como "vaga pero emocionante". Es el nacimiento oficial de la web.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1990</span></div>
+          <div class="timeline-contenido">
+            <h4>Primer navegador y servidor web</h4>
+            <p>Junto a Robert Cailliau crea el primer navegador web llamado "WorldWideWeb" y el primer servidor web "httpd". Establece la primera comunicación HTTP entre cliente y servidor en diciembre.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1991</span></div>
+          <div class="timeline-contenido">
+            <h4>La primera página web en línea</h4>
+            <p>El 6 de agosto se pone en funcionamiento el primer servidor web del mundo, ubicado en el CERN, disponible para cualquier persona con conexión a Internet.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1993</span></div>
+          <div class="timeline-contenido">
+            <h4>La web se vuelve libre y gratuita</h4>
+            <p>El CERN anuncia que la tecnología de la web sería de dominio público. Berners-Lee rechaza patentar su invención para garantizar que la web sea libre y accesible para todos.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">1994</span></div>
+          <div class="timeline-contenido">
+            <h4>Funda el W3C</h4>
+            <p>Crea el World Wide Web Consortium (W3C) en el MIT para estandarizar las tecnologías de la web y garantizar su evolución abierta e interoperable.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-año"><span class="año-badge">2016</span></div>
+          <div class="timeline-contenido">
+            <h4>Premio Turing</h4>
+            <p>Recibe el Premio ACM A.M. Turing, conocido como el "Nobel de la Informática", por inventar la World Wide Web y los protocolos fundamentales que la hacen funcionar.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sus grandes aportaciones -->
+    <div class="seccion">
+      <h2 class="seccion-titulo">
+        <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        Sus Grandes Aportaciones
+      </h2>
+
+      <div class="aport-grid">
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </div>
+          <h4>HTML</h4>
+          <p>Creó el lenguaje de marcado de hipertexto que permite estructurar y dar forma a todas las páginas web del mundo.</p>
+        </div>
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+          </div>
+          <h4>HTTP</h4>
+          <p>Diseñó el protocolo de transferencia de hipertexto que permite que los navegadores y servidores se comuniquen en Internet.</p>
+        </div>
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+          </div>
+          <h4>URL</h4>
+          <p>Inventó el sistema de localización uniforme de recursos, las direcciones web que usamos a diario para identificar cualquier página.</p>
+        </div>
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+          </div>
+          <h4>Primer Navegador Web</h4>
+          <p>Construyó "WorldWideWeb", el primer navegador de la historia, que permitía ver y navegar por documentos en línea.</p>
+        </div>
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h4>Web Abierta y Gratuita</h4>
+          <p>Rechazó patentar su invención. Decidió que la web fuera libre para todos, lo que permitió su expansión global sin barreras.</p>
+        </div>
+
+        <div class="aport-card">
+          <div class="aport-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <h4>Fundó el W3C</h4>
+          <p>Creó el Consorcio W3C en 1994 para establecer estándares internacionales y garantizar que la web siga siendo abierta e interoperable.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Premios y reconocimientos -->
+    <div class="seccion">
+      <h2 class="seccion-titulo">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+        Premios y Reconocimientos
+      </h2>
+
+      <div class="logros-lista">
+        <div class="logro">
+          <span class="logro-año">1994</span>
+          <p class="logro-texto"><strong>Premio de Tecnología del Milenio</strong> — Reconocimiento por su invención revolucionaria que transformó la comunicación global.</p>
+        </div>
+        <div class="logro">
+          <span class="logro-año">1999</span>
+          <p class="logro-texto"><strong>Revista Time</strong> — Nombrado una de las <strong>100 personas más importantes del siglo XX</strong> por su impacto en la humanidad.</p>
+        </div>
+        <div class="logro">
+          <span class="logro-año">2004</span>
+          <p class="logro-texto"><strong>Orden del Imperio Británico</strong> — La Reina Isabel II lo nombró Caballero de la Orden del Imperio Británico por sus servicios a la tecnología.</p>
+        </div>
+        <div class="logro">
+          <span class="logro-año">2007</span>
+          <p class="logro-texto"><strong>Premio Charles Stark Draper</strong> — Considerado el "Nobel de la Ingeniería", otorgado por la Academia Nacional de Ingeniería de EE. UU.</p>
+        </div>
+        <div class="logro">
+          <span class="logro-año">2016</span>
+          <p class="logro-texto"><strong>Premio Turing (ACM)</strong> — El galardón más importante en Ciencias de la Computación, por inventar la WWW y sus protocolos fundamentales.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reflexión -->
+    <div class="seccion">
+      <h2 class="seccion-titulo">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        Lo Que Aprendí
+      </h2>
+      <p>
+        Estudiar a Tim Berners-Lee me enseñó que los inventos más poderosos no siempre
+        nacen del afán de hacerse rico, sino de la necesidad de resolver un problema real.
+        Berners-Lee no quería fama ni dinero — quería que sus colegas del CERN pudieran
+        compartir información más fácilmente. De esa idea sencilla nació algo que hoy usa
+        más de la mitad de la humanidad.
+      </p>
+      <p>
+        Lo más impresionante es que, pudiendo patentar su invención y volverse multimillonario,
+        decidió que la web fuera libre y abierta para todos. Ese gesto cambió la historia:
+        sin esa decisión, Internet no se habría expandido tan rápido ni democratizado el
+        acceso al conocimiento.
+      </p>
+      <p>
+        Como estudiante de Inteligencia Artificial, entender los fundamentos de la web me
+        recuerda que la tecnología es más poderosa cuando está al servicio de las personas
+        y no al revés — exactamente lo que Tim Berners-Lee sigue defendiendo hoy en día.
+      </p>
+    </div>
+
+  </div><!-- fin .contenido -->
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <strong>CBTIS 144</strong>
+    <div class="footer-linea"></div>
+    <p>Especialidad: Inteligencia Artificial</p>
+    <p>Cielo Alejandra Argueta Lucas</p>
+  </footer>
+
+</body>
+</html>
